@@ -1,7 +1,7 @@
 -- lvim-winmove: :checkhealth lvim-winmove.
 -- Reports the API the move engine depends on (win_splitmove), the lvim-utils base (focus tint),
--- and the OPTIONAL integrations (lvim-winpick for swap targeting, lvim-hud for the mode title) —
--- each degrades gracefully when absent. Read-only.
+-- lvim-winpick (swap targeting), and the OPTIONAL lvim-hud integration (the mode title).
+-- Read-only.
 --
 ---@module "lvim-winmove.health"
 
@@ -23,19 +23,19 @@ function M.check()
     if pcall(require, "lvim-utils.colors") then
         health.ok("lvim-utils found (focus tint)")
     else
-        health.error("lvim-utils not found — the move-mode focus tint is unavailable")
+        health.error("lvim-utils not found — required (focus tint); the plugin cannot load")
     end
 
     if pcall(require, "lvim-winpick") then
         health.ok("lvim-winpick found (swap picks a target window)")
     else
-        health.info("lvim-winpick not found — swap falls back to the first other non-wall window")
+        health.error("lvim-winpick not found — required (swap target picking); the plugin cannot load")
     end
 
     if pcall(require, "lvim-hud.overlay") then
         health.ok("lvim-hud found (WIN MOVE statusline title)")
     else
-        health.info("lvim-hud not found — the move-mode statusline title is skipped")
+        health.info("lvim-hud not found (optional) — the move-mode statusline title is skipped")
     end
 
     health.info("move mode reads keys via getcharstr; the quit keys (q/<Esc>/<CR>) leave it")

@@ -28,9 +28,8 @@ window carries a subtle focus tint and the statusline shows a "WIN MOVE" title
 ==============================================================================
 2. REQUIREMENTS                                 *lvim-winmove-requirements*
 
-Neovim >= 0.10 and lvim-utils (focus tint). Optional: lvim-winpick (swap picks
-a target; without it, swap falls back to the first other non-wall window) and
-lvim-hud (the WIN MOVE statusline title).
+Neovim >= 0.10, lvim-utils (focus tint) and lvim-winpick (swap picks a target
+window). Optional: lvim-hud (the WIN MOVE statusline title).
 
 ==============================================================================
 3. SETUP                                               *lvim-winmove-setup*
@@ -122,7 +121,7 @@ require("lvim-winmove").enter()
 
                                           *:checkhealth-lvim-winmove*
 :checkhealth lvim-winmove
-    Reports win_splitmove availability, the lvim-utils base, and the optional
-    lvim-winpick / lvim-hud integrations.
+    Reports win_splitmove availability, the lvim-utils base, lvim-winpick and the
+    optional lvim-hud integration.
 
 vim:tw=78:ts=8:ft=help:norl:

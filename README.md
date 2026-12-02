@@ -20,6 +20,8 @@ window). Optional:
 
 ## Installation
 
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) reads the plugin's `pack.lua` and installs what it requires by itself; with `vim.pack` or any other manager, list those dependencies yourself.
+
 ### lvim-installer (recommended)
 
 ```vim
