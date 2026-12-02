@@ -14,8 +14,8 @@ shows a **WIN MOVE** title while active.
 ## Requirements
 
 Requires **Neovim >= 0.10** and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (the focus
-tint). Optional: [lvim-winpick](https://github.com/lvim-tech/lvim-winpick) (swap picks a target
-window; without it, swap falls back to the first other non-wall window) and
+tint) and [lvim-winpick](https://github.com/lvim-tech/lvim-winpick) (swap picks a target
+window). Optional:
 [lvim-hud](https://github.com/lvim-tech/lvim-hud) (the WIN MOVE statusline title).
 
 ## Installation
@@ -34,7 +34,7 @@ is needed.
 ```lua
 vim.pack.add({
     { src = "https://github.com/lvim-tech/lvim-utils" },
-    { src = "https://github.com/lvim-tech/lvim-winpick" }, -- optional (swap targeting)
+    { src = "https://github.com/lvim-tech/lvim-winpick" },
     { src = "https://github.com/lvim-tech/lvim-winmove" },
 })
 require("lvim-winmove").setup({})
@@ -107,5 +107,5 @@ lvim-utils and overwritable by a colorscheme or your own `setup`.
 :checkhealth lvim-winmove
 ```
 
-Reports `win_splitmove` availability, the lvim-utils base, and the optional lvim-winpick / lvim-hud
+Reports `win_splitmove` availability, the lvim-utils base, lvim-winpick and the optional lvim-hud
 integrations.

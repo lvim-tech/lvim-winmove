@@ -30,21 +30,10 @@ local M = {}
 local registered = false
 local FOCUS_WH = "Normal:LvimWinMoveFocus,NormalNC:LvimWinMoveFocus"
 
---- Choose a swap target: lvim-winpick when present, else the first non-wall other window on the
---- tabpage (a graceful fallback so swap still works without winpick).
+--- Choose a swap target with lvim-winpick.
 ---@return integer? target
 local function swap_target()
-    local ok, winpick = pcall(require, "lvim-winpick")
-    if ok then
-        return winpick.pick({ include_current = false })
-    end
-    local cur = api.nvim_get_current_win()
-    for _, w in ipairs(api.nvim_tabpage_list_wins(0)) do
-        if w ~= cur and not layout.is_wall(w, config) then
-            return w
-        end
-    end
-    return nil
+    return require("lvim-winpick").pick({ include_current = false })
 end
 
 -- ── one-shot public API ──────────────────────────────────────────────────────
