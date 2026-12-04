@@ -78,7 +78,7 @@ exit.
 
                                                        *lvim-winmove.move()*
 require("lvim-winmove").move({dir})
-    Slide the current window one slot ("left"|"down"|"up"|"right"). Returns
+    Slide the current window one slot `("left"|"down"|"up"|"right")`. Returns
     false at an edge or against a wall.
 
                                                         *lvim-winmove.far()*
@@ -106,7 +106,7 @@ require("lvim-winmove").enter()
 
                                                             *:LvimWinMove*
 :LvimWinMove [arg]
-    No arg → move mode. arg ∈ left|right|up|down|far_left|far_right|far_up|
+    No arg → move mode. arg ∈ `left|right|up|down|far_left|far_right|far_up|`
     far_down|swap → the one-shot action. Registered by setup(); tab-completes
     the arguments.
 
